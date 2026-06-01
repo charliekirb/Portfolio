@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Kirby Gian Amandog — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Light mode (default fallback) */
+  --bg: #f8fafc;
+  --bg2: #ffffff;
+  --bg3: #f1f5f9;
+  --border: #e2e8f0;
+  --border2: #cbd5e1;
+  --text: #0f172a;
+  --muted: #475569;
+  --hint: #64748b;
+  --accent: #4f46e5;
+  --accent2: #ec4899;
+  --accent3: #10b981;
+  --amber: #d97706;
+  --card-shadow: 0 8px 20px rgba(0,0,0,0.03), 0 2px 4px rgba(0,0,0,0.02);
+  --glow-opacity: 0.05;
+  --noise-opacity: 0.02;
+}
+
+body.dark {
+  --bg: #0a0a0f;
+  --bg2: #111118;
+  --bg3: #18181f;
+  --border: #ffffff0f;
+  --border2: #ffffff1a;
+  --text: #f0f0f5;
+  --muted: #8888a0;
+  --hint: #555568;
+  --accent: #6c63ff;
+  --accent2: #ff6b9d;
+  --accent3: #00d4aa;
+  --amber: #f5a623;
+  --card-shadow: 0 8px 20px rgba(0,0,0,0.4);
+  --glow-opacity: 0.07;
+  --noise-opacity: 0.04;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.65;
+  transition: background-color 0.25s ease, color 0.2s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.06'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: var(--noise-opacity);
+}
+
+.cursor-glow {
+  position: fixed;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  opacity: var(--glow-opacity);
+  transition: opacity 0.2s;
+}
+
+/* layout */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  height: 68px;
+  background: rgba(var(--bg-rgb), 0.7);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.2s;
+}
+body.dark nav {
+  background: rgba(10,10,15,0.75);
+}
+body:not(.dark) nav {
+  background: rgba(248,250,252,0.85);
+}
+
+.nav-logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, var(--text) 0%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--accent); }
+.theme-toggle {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 40px;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 18px;
+  transition: 0.2s;
+}
+.theme-toggle:hover {
+  background: var(--border2);
+}
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.nav-cta {
+  padding: 8px 20px;
+  font-size: 13px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 600;
+  border: 1px solid var(--accent);
+  border-radius: 40px;
+  color: var(--accent);
+  background: transparent;
+  text-decoration: none;
+  transition: 0.2s;
+}
+.nav-cta:hover {
+  background: var(--accent);
+  color: white;
+}
+
+/* hero & sections */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 0 2rem;
+  position: relative;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 600px 400px at 70% 40%, var(--accent) 0%, transparent 70%);
+  opacity: 0.08;
+  pointer-events: none;
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1000px;
+  margin: 0 auto;
+  width: 100%;
+  padding-top: 68px;
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--accent3);
+  margin-bottom: 1.5rem;
+  padding: 4px 12px;
+  border: 1px solid rgba(0,212,170,0.2);
+  border-radius: 100px;
+  background: rgba(0,212,170,0.05);
+}
+h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(44px, 8vw, 86px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -2px;
+  margin-bottom: 1.2rem;
+}
+.h1-line2 {
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero-desc {
+  font-size: 16px;
+  color: var(--muted);
+  max-width: 520px;
+  line-height: 1.7;
+  margin-bottom: 2.5rem;
+}
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 3rem;
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  font-weight: 600;
+  font-family: 'Syne', sans-serif;
+  background: var(--accent);
+  color: white;
+  border-radius: 40px;
+  text-decoration: none;
+  font-size: 14px;
+  transition: 0.2s;
+  box-shadow: 0 2px 8px rgba(79,70,229,0.3);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+}
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  font-weight: 600;
+  font-family: 'Syne', sans-serif;
+  background: transparent;
+  border: 1px solid var(--border2);
+  border-radius: 40px;
+  text-decoration: none;
+  color: var(--text);
+  transition: 0.2s;
+}
+.btn-ghost:hover {
+  background: var(--bg3);
+  transform: translateY(-2px);
+}
+.hero-stats {
+  display: flex;
+  gap: 2.5rem;
+  padding-top: 1.8rem;
+  border-top: 1px solid var(--border);
+}
+.stat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--text);
+}
+.stat-label {
+  font-size: 12px;
+  color: var(--hint);
+  font-family: 'JetBrains Mono', monospace;
+}
+.section {
+  padding: 5rem 2rem;
+  position: relative;
+  z-index: 2;
+}
+.section-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--accent);
+  letter-spacing: 2px;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.section-label::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: var(--accent);
+}
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 800;
+  letter-spacing: -1px;
+  margin-bottom: 2rem;
+}
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  gap: 3rem;
+  margin-top: 1.5rem;
+}
+.about-text {
+  color: var(--muted);
+  line-height: 1.8;
+}
+.about-text strong {
+  color: var(--text);
+}
+.about-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 1.8rem;
+}
+.edu-item {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.edu-item:last-child { border: none; }
+.skills-section {
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 14px;
+  margin-top: 2.5rem;
+}
+.skill-card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 1.2rem 0.8rem;
+  text-align: center;
+  transition: all 0.2s;
+}
+.skill-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-3px);
+}
+.skill-icon {
+  font-size: 28px;
+  margin-bottom: 6px;
+}
+.skill-name {
+  font-weight: 700;
+  font-family: 'Syne', sans-serif;
+  font-size: 14px;
+}
+.skill-level {
+  font-size: 10px;
+  font-family: monospace;
+  color: var(--hint);
+}
+.skill-bar {
+  height: 3px;
+  background: var(--border);
+  border-radius: 4px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+.skill-bar-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 4px;
+  width: 0%;
+  transition: width 0.8s ease-out;
+}
+.skill-card.animated .skill-bar-fill {
+  width: var(--width);
+}
+.projects-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 2.2rem;
+  margin-top: 2rem;
+}
+.project-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  transition: 0.2s;
+}
+.project-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+}
+.proj-left {
+  padding: 2.2rem;
+}
+.proj-right {
+  background: var(--bg3);
+  border-left: 1px solid var(--border);
+  padding: 2rem;
+}
+.proj-badge {
+  font-size: 11px;
+  font-family: monospace;
+  padding: 3px 10px;
+  border-radius: 40px;
+  background: rgba(79,70,229,0.1);
+  border: 1px solid rgba(79,70,229,0.3);
+  color: var(--accent);
+}
+.proj-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  margin: 0.6rem 0 0.2rem;
+}
+.proj-subtitle {
+  font-size: 13px;
+  color: var(--hint);
+  font-family: monospace;
+  margin-bottom: 1rem;
+}
+.proj-desc {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 1rem 0;
+  line-height: 1.7;
+}
+.proj-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 1rem 0;
+}
+.tech-chip {
+  font-size: 11px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 4px 10px;
+  border-radius: 30px;
+  color: var(--muted);
+}
+.proj-links {
+  display: flex;
+  gap: 12px;
+  margin-top: 1rem;
+}
+.proj-link {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 40px;
+  text-decoration: none;
+  border: 1px solid var(--border);
+  color: var(--text);
+  transition: 0.1s;
+}
+.proj-link.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+.feature-list {
+  list-style: none;
+  margin-top: 8px;
+}
+.feature-list li {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 8px;
+  display: flex;
+  gap: 8px;
+}
+.feature-list li::before {
+  content: "→";
+  color: var(--accent);
+}
+.feat-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 1rem 0 0.5rem;
+  color: var(--hint);
+}
+.small-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+.proj-small {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 1.4rem;
+  transition: 0.2s;
+}
+.proj-small:hover {
+  border-color: var(--accent);
+}
+.contact-section {
+  background: var(--bg2);
+}
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  margin-top: 2rem;
+}
+.contact-tagline {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(24px, 3.5vw, 36px);
+  font-weight: 800;
+  line-height: 1.2;
+}
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 1.5rem;
+}
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  text-decoration: none;
+  color: var(--muted);
+  transition: 0.2s;
+}
+.contact-link:hover {
+  border-color: var(--accent);
+  background: var(--bg);
+}
+.availability-card {
+  background: var(--bg3);
+  border-radius: 28px;
+  padding: 1.8rem;
+}
+.avail-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--accent3);
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 6px var(--accent3);
+  animation: pulse 1.8s infinite;
+}
+@keyframes pulse { 0% { opacity: 0.5; } 50% { opacity: 1; } 100% { opacity: 0.5; } }
+footer {
+  padding: 2rem;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-size: 12px;
+  color: var(--hint);
+  font-family: monospace;
+}
+.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1), transform 0.6s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (max-width: 800px) {
+  .nav-links { display: none; }
+  .about-grid, .project-card, .contact-grid { grid-template-columns: 1fr; }
+  .proj-right { border-left: none; border-top: 1px solid var(--border); }
+  .small-grid { grid-template-columns: 1fr; }
+  .hero-stats { gap: 1.2rem; flex-wrap: wrap; }
+  .section { padding: 3rem 1.2rem; }
+  nav { padding: 0 1.2rem; }
+}
+</style>
+</head>
+<body>
+<div class="cursor-glow" id="glow"></div>
+<nav>
+  <a class="nav-logo" href="#">KG.</a>
+  <ul class="nav-links">
+    <li><a href="#about">about</a></li>
+    <li><a href="#skills">skills</a></li>
+    <li><a href="#projects">projects</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="#contact" class="nav-cta">Let's connect</a>
+    <button class="theme-toggle" id="themeToggle" aria-label="Dark/Light mode">🌙</button>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow reveal"><span></span> available for opportunities</div>
+    <h1 class="reveal"><span class="h1-line1">Kirby Gian<br></span><span class="h1-line2">Amandog.</span></h1>
+    <p class="hero-desc reveal">Student developer from Davao, Philippines. I build web systems, explore algorithms, and turn academic projects into real-world software.</p>
+    <div class="hero-actions reveal">
+      <a href="#projects" class="btn-primary">✨ See my work</a>
+      <a href="#contact" class="btn-ghost">📬 Contact me</a>
+    </div>
+    <div class="hero-stats reveal">
+      <div><div class="stat-num">2+</div><div class="stat-label">projects shipped</div></div>
+      <div><div class="stat-num">8</div><div class="stat-label">tech stack</div></div>
+      <div><div class="stat-num">DNSC</div><div class="stat-label">Institute of Computing</div></div>
+    </div>
+  </div>
+</section>
+<hr class="divider">
+
+<section class="section" id="about">
+  <div class="section-inner">
+    <div class="section-label reveal">01 — about</div>
+    <h2 class="section-title reveal">Who I am.</h2>
+    <div class="about-grid">
+      <div class="about-text reveal"><p style="margin-bottom:1rem">I'm a <strong>beginning web developer</strong> and IT student at Davao del Norte State College. I enjoy turning ideas into functional systems — whether it's a dormitory management platform, a recipe app powered by graph algorithms, or a clean front-end experience.</p><p>My stack spans from <strong>HTML/CSS/JS</strong> on the front end to <strong>PHP & Laravel</strong> on the back end, with a growing interest in <strong>Java</strong> and data structures. I believe good software is clear and purposeful.</p></div>
+      <div class="about-card reveal"><div class="about-card-title" style="font-weight:700;margin-bottom:1rem">Education</div>
+        <div class="edu-item"><span class="edu-school" style="font-weight:600">Davao del Norte State College</span><span class="edu-detail" style="display:block;font-size:12px">BS Information Technology · 2024–present</span></div>
+        <div class="edu-item"><div style="font-size:13px;font-weight:500;margin-bottom:6px">Key courses</div><div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tech-chip">Data Structures</span><span class="tech-chip">System Dev</span><span class="tech-chip">Web Technologies</span><span class="tech-chip">DB Management</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<hr class="divider">
+
+<section class="section skills-section" id="skills">
+  <div class="section-inner">
+    <div class="section-label reveal">02 — skills</div>
+    <h2 class="section-title reveal">What I work with.</h2>
+    <div class="skills-grid">
+      <div class="skill-card reveal" data-width="85"><span class="skill-icon">🌐</span><div class="skill-name">HTML</div><div class="skill-level">semantic</div><div class="skill-bar"><div class="skill-bar-fill"></div></div></div>
+      <div class="skill-card reveal" data-width="82"><span class="skill-icon">🎨</span><div class="skill-name">CSS</div><div class="skill-level">flex/grid</div><div class="skill-bar"><div class="skill-bar-fill"></div></div></div>
+      <div class="skill-card reveal" data-width="72"><span class="skill-icon">⚡</span><div class="skill-name">JavaScript</div><div class="skill-level">ES6</div><div class="skill-bar"><div class="skill-bar-fill"></div></div></div>
+      <div class="skill-card reveal" data-width="68"><span class="skill-icon">☕</span><div class="skill-name">Java</div><div class="skill-level">OOP</div><div class="skill-bar"><div class="skill-bar-fill"></div></div></div>
+      <div class="skill-card reveal" data-width="72"><span class="skill-icon">🐘</span><div class="skill-name">PHP</div><div class="skill-level">backend</div><div class="skill-bar"><div class="skill-bar-fill"></div></div></div>
+      <div class="skill-card reveal" data-width="68"><span class="skill-icon">🔴</span><div class="skill-name">Laravel</div><div class="skill-level">MVC</div><div class="skill-bar"><div class="skill-bar-fill"></div></div></div>
+      <div class="skill-card reveal" data-width="65"><span class="skill-icon">🗄️</span><div class="skill-name">MySQL</div><div class="skill-level">queries</div><div class="skill-bar"><div class="skill-bar-fill"></div></div></div>
+      <div class="skill-card reveal" data-width="62"><span class="skill-icon">🔌</span><div class="skill-name">REST API</div><div class="skill-level">integration</div><div class="skill-bar"><div class="skill-bar-fill"></div></div></div>
+    </div>
+  </div>
+</section>
+<hr class="divider">
+
+<section class="section" id="projects">
+  <div class="section-inner">
+    <div class="section-label reveal">03 — projects</div>
+    <h2 class="section-title reveal">Things I've built.</h2>
+    <div class="projects-grid">
+      <div class="project-card reveal">
+        <div class="proj-left"><div><div class="proj-badge">Featured Project</div><div class="proj-title">TiraHub</div><div class="proj-subtitle">Dormitory Management System · IT223</div><p class="proj-desc">Full-stack platform bridging dorm administration and student residents. Replaces manual paperwork with real‑time digital portal — from applications to billing & announcements.</p><div class="proj-tech"><span class="tech-chip">PHP</span><span class="tech-chip">Laravel</span><span class="tech-chip">MySQL</span><span class="tech-chip">JS</span></div></div><div class="proj-links"><a href="#" class="proj-link primary">GitHub</a><a href="#" class="proj-link">Live Demo</a></div></div>
+        <div class="proj-right"><div class="feat-label">Admin features</div><ul class="feature-list"><li>Analytics dashboard — occupancy & revenue</li><li>Application processing with approve/reject</li><li>Billing & financial management</li><li>Announcement portal</li></ul><div class="feat-label">Student features</div><ul class="feature-list"><li>Digital dorm application + live status</li><li>Financial ledger with GCash integration</li><li>Notification center for bills</li></ul><div style="background:var(--bg);padding:12px;border-radius:18px;margin-top:10px"><div class="feat-label" style="margin:0 0 6px">team</div><div style="font-size:12px;font-family:monospace">Acedo, Amandog, Mante, Villar</div></div></div>
+      </div>
+      <div class="project-card reveal">
+        <div class="proj-left"><div><div class="proj-badge" style="background:rgba(245,166,35,0.1);color:var(--amber)">Data Structures</div><div class="proj-title">Recipe Manager</div><div class="proj-subtitle">Kahn's Algorithm · IT221</div><p class="proj-desc">Recipe system using topological sort (Kahn's BFS) to order cooking steps based on prerequisites. Models DAG & detects cycles automatically.</p><div class="proj-tech"><span class="tech-chip">Java</span><span class="tech-chip">REST API</span><span class="tech-chip">HTML/CSS/JS</span><span class="tech-chip">DAG</span></div></div><div class="proj-links"><a href="#" class="proj-link primary">GitHub</a><a href="#" class="proj-link">Demo</a></div></div>
+        <div class="proj-right"><div class="feat-label">Core algorithm</div><ul class="feature-list"><li>Kahn's topological sort — O(V+E)</li><li>Cycle detection & DAG validation</li><li>Valid execution order guarantee</li></ul><div class="feat-label">App features</div><ul class="feature-list"><li>Recipe CRUD, step dependencies</li><li>Live cooking session + progress</li><li>Gamification ranks & achievements</li></ul><div style="background:var(--bg);border-radius:18px;padding:12px;text-align:center;margin-top:12px"><span style="font-weight:800;font-family:monospace">O(V+E)</span> <span style="color:var(--hint)">linear time complexity</span></div></div>
+      </div>
+      <div class="small-grid"><div class="proj-small reveal"><div style="font-weight:700;font-size:18px;margin-bottom:5px">🧮 Java Calculator</div><div style="font-size:12px;color:var(--muted);margin-bottom:8px">Console App · School Project</div><p class="proj-desc" style="font-size:13px">Arithmetic operations, precedence, error handling — built in Java.</p><div class="proj-small-tech"><span class="tech-chip">Java</span><span class="tech-chip">OOP</span></div></div><div class="proj-small reveal"><div style="font-weight:700;font-size:18px;margin-bottom:5px">🌐 This Portfolio</div><div style="font-size:12px;color:var(--muted);margin-bottom:8px">Personal site · 2026</div><p class="proj-desc" style="font-size:13px">Vanilla HTML/CSS/JS, dark/light mode, smooth scroll, and clean design.</p><div class="proj-small-tech"><span class="tech-chip">HTML/CSS</span><span class="tech-chip">JS</span></div></div></div>
+    </div>
+  </div>
+</section>
+<hr class="divider">
+
+<section class="section contact-section" id="contact">
+  <div class="section-inner">
+    <div class="section-label reveal">04 — contact</div>
+    <div class="contact-grid"><div><h2 class="contact-tagline reveal">Let's build<br>something together.</h2><p class="contact-desc reveal" style="color:var(--muted);margin-bottom:1.5rem">Internships, project collab, or just a chat — my inbox is open.</p><div class="contact-links reveal"><a href="mailto:gianamandog@gmail.com" class="contact-link"><span style="font-size:22px">📧</span><div><div class="contact-link-label" style="font-size:11px">email</div><div class="contact-link-val">gianamandog@gmail.com</div></div></a><a href="#" class="contact-link"><span style="font-size:22px">🐙</span><div><div class="contact-link-label">github</div><div class="contact-link-val">github.com/charliekirb</div></div></a><a href="#" class="contact-link"><span style="font-size:22px">📍</span><div><div class="contact-link-label">location</div><div class="contact-link-val">Panabo City, Davao del Norte</div></div></a></div></div><div class="availability-card reveal"><div class="avail-title"><span class="avail-dot"></span> Currently available for</div><div class="avail-items" style="display:flex;flex-direction:column;gap:10px;margin-top:12px"><div>✓ Freelance web projects</div><div>✓ Open source collaboration</div></div><div style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--border)"><div class="feat-label" style="margin-bottom:6px">quick facts</div><div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:var(--hint)">school</span><span>DNSC</span></div><div style="display:flex;justify-content:space-between;font-size:13px;margin-top:4px"><span style="color:var(--hint)">program</span><span>BS Information Technology</span></div><div style="display:flex;justify-content:space-between;font-size:13px;margin-top:4px"><span style="color:var(--hint)">status</span><span style="color:var(--accent3)">● active student</span></div></div></div></div>
+  </div>
+</section>
+
+
+<script>
+  // Dark mode toggle
+  const themeToggle = document.getElementById('themeToggle');
+  const root = document.body;
+  const setTheme = (isDark) => {
+    if(isDark) {
+      root.classList.add('dark');
+      themeToggle.innerHTML = '☀️';
+    } else {
+      root.classList.remove('dark');
+      themeToggle.innerHTML = '🌙';
+    }
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+  };
+  const saved = localStorage.getItem('theme');
+  if(saved === 'dark') setTheme(true);
+  else if(saved === 'light') setTheme(false);
+  else if(window.matchMedia('(prefers-color-scheme: dark)').matches) setTheme(true);
+  else setTheme(false);
+  
+  themeToggle.addEventListener('click', () => {
+    setTheme(!root.classList.contains('dark'));
+  });
+
+  // Cursor glow
+  const glow = document.getElementById('glow');
+  document.addEventListener('mousemove', (e) => {
+    glow.style.left = e.clientX + 'px';
+    glow.style.top = e.clientY + 'px';
+  });
+
+  // Reveal observer
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => obs.observe(r));
+  
+  // Animate skill bars
+  const skillCards = document.querySelectorAll('.skill-card');
+  const skillObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting) {
+        const card = entry.target;
+        const widthVal = card.getAttribute('data-width') || '70';
+        const fill = card.querySelector('.skill-bar-fill');
+        if(fill) fill.style.width = widthVal + '%';
+        card.classList.add('animated');
+      }
+    });
+  }, { threshold: 0.3 });
+  skillCards.forEach(sc => skillObserver.observe(sc));
+  
+  // active nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navA = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => { if(window.scrollY >= sec.offsetTop - 150) current = sec.id; });
+    navA.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#'+current ? 'var(--accent)' : '';
+    });
+  });
+  
+  document.querySelectorAll('.hero .reveal').forEach(el => setTimeout(() => el.classList.add('visible'), 80));
+</script>
+</body>
+</html>
